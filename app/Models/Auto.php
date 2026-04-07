@@ -6,5 +6,11 @@ use Illuminate\Database\Eloquent\Model;
 
 class Auto extends Model
 {
-    //
+    protected $fillable = [
+    'marca',
+    'modelo',
+    'año',
+    'precio',
+    'imagen'
+];
 }

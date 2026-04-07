@@ -12,7 +12,8 @@ class AutoController extends Controller
      */
     public function index()
     {
-        //
+        $autos = Auto::all();
+        return view('autos.index', compact('autos'));
     }
 
     /**
@@ -28,7 +29,8 @@ class AutoController extends Controller
      */
     public function store(Request $request)
     {
-        //
+        Auto::create($request->all());
+        return redirect()->route('autos.index');
     }
 
     /**

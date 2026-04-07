@@ -9,12 +9,17 @@ return new class extends Migration
     /**
      * Run the migrations.
      */
-    public function up(): void
+    public function up()
     {
         Schema::create('autos', function (Blueprint $table) {
-            $table->id();
-            $table->timestamps();
-        });
+        $table->id();
+        $table->string('marca');
+        $table->string('modelo');
+        $table->integer('anio');
+        $table->decimal('precio', 10, 2);
+        $table->string('imagen')->nullable();
+        $table->timestamps();
+      });
     }
 
     /**

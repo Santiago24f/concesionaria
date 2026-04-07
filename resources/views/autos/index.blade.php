@@ -2,99 +2,159 @@
 <html lang="es">
 <head>
     <meta charset="UTF-8">
-    <title>Concesionaria</title>
+    <title>Concesionaria Premium</title>
 
     <style>
         body {
-            font-family: Arial;
-            background: #f4f4f4;
+            font-family: 'Segoe UI', sans-serif;
+            background: linear-gradient(to right, #1e3c72, #2a5298);
+            margin: 0;
             padding: 20px;
+            color: #333;
         }
 
         h1 {
             text-align: center;
-        }
-
-        form {
-            background: white;
-            padding: 20px;
+            color: white;
             margin-bottom: 20px;
         }
 
-        input {
+        .container {
+            max-width: 1000px;
+            margin: auto;
+        }
+
+        .card {
+            background: white;
+            padding: 20px;
+            border-radius: 10px;
+            box-shadow: 0px 5px 15px rgba(0,0,0,0.2);
+            margin-bottom: 20px;
+        }
+
+        form input {
             width: 100%;
             padding: 10px;
-            margin: 5px 0;
+            margin: 8px 0;
+            border-radius: 5px;
+            border: 1px solid #ccc;
         }
 
         button {
-            background: blue;
+            width: 100%;
+            padding: 12px;
+            background: #1e3c72;
             color: white;
-            padding: 10px;
             border: none;
+            border-radius: 5px;
+            font-size: 16px;
+            cursor: pointer;
+        }
+
+        button:hover {
+            background: #16325c;
         }
 
         table {
             width: 100%;
-            background: white;
             border-collapse: collapse;
+            margin-top: 10px;
         }
 
-        th, td {
-            border: 1px solid #ddd;
+        th {
+            background: #1e3c72;
+            color: white;
+            padding: 10px;
+        }
+
+        td {
             padding: 10px;
             text-align: center;
+            border-bottom: 1px solid #ddd;
+        }
+
+        tr:hover {
+            background: #f2f2f2;
         }
 
         img {
             width: 100px;
+            border-radius: 8px;
+        }
+
+        .empty {
+            text-align: center;
+            padding: 20px;
+            color: gray;
         }
     </style>
 </head>
 <body>
 
-<h1>🚗 Concesionaria</h1>
+<div class="container">
 
-<!-- FORMULARIO (POST) -->
-<form action="{{ route('autos.store') }}" method="POST">
-    @csrf
+    <h1>🚗 Concesionaria Premium</h1>
 
-    <input type="text" name="marca" placeholder="Marca" required>
-    <input type="text" name="modelo" placeholder="Modelo" required>
-    <input type="number" name="anio" placeholder="Año" required>
-    <input type="number" name="precio" placeholder="Precio" required>
-    <input type="text" name="imagen" placeholder="URL de imagen">
+    <!-- FORMULARIO -->
+    <div class="card">
+        <h2>Registrar Auto</h2>
 
-    <button type="submit">Guardar Auto</button>
-</form>
+        <form action="{{ route('autos.store') }}" method="POST">
+            @csrf
 
-<!-- TABLA (GET) -->
-<table>
-    <thead>
-        <tr>
-            <th>Marca</th>
-            <th>Modelo</th>
-            <th>Año</th>
-            <th>Precio</th>
-            <th>Imagen</th>
-        </tr>
-    </thead>
-    <tbody>
-        @foreach($autos as $auto)
-        <tr>
-            <td>{{ $auto->marca }}</td>
-            <td>{{ $auto->modelo }}</td>
-            <td>{{ $auto->anio }}</td>
-            <td>{{ $auto->precio }}</td>
-            <td>
-                @if($auto->imagen)
-                    <img src="{{ $auto->imagen }}">
-                @endif
-            </td>
-        </tr>
-        @endforeach
-    </tbody>
-</table>
+            <input type="text" name="marca" placeholder="Marca (Ej: Toyota)" required>
+            <input type="text" name="modelo" placeholder="Modelo (Ej: Corolla)" required>
+            <input type="number" name="anio" placeholder="Año" required>
+            <input type="number" name="precio" placeholder="Precio" required>
+            <input type="text" name="imagen" placeholder="URL de imagen (opcional)">
+
+            <button type="submit">Guardar Auto</button>
+        </form>
+    </div>
+
+    <!-- TABLA -->
+    <div class="card">
+        <h2>Autos Registrados</h2>
+
+        @if(isset($autos) && count($autos) > 0)
+            <table>
+                <thead>
+                    <tr>
+                        <th>Marca</th>
+                        <th>Modelo</th>
+                        <th>Año</th>
+                        <th>Precio</th>
+                        <th>Imagen</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+                    @foreach($autos as $auto)
+                    <tr>
+                        <td>{{ $auto->marca }}</td>
+                        <td>{{ $auto->modelo }}</td>
+                        <td>{{ $auto->anio }}</td>
+                        <td>$ {{ number_format($auto->precio, 0, ',', '.') }}</td>
+                        <td>
+                            @if($auto->imagen)
+                                <img src="{{ $auto->imagen }}">
+                            @else
+                                Sin imagen
+                            @endif
+                        </td>
+                    </tr>
+                    @endforeach
+                </tbody>
+            </table>
+        @else
+            <div class="empty">
+                🚫 No hay autos registrados
+            </div>
+        @endif
+
+    </div>
+
+</div>
 
 </body>
 </html>
